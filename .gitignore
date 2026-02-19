@@ -1,3 +1,6 @@
+# Ignore font folder
+fonts/
+
 # Ignore temp data
 .DS_Store
 

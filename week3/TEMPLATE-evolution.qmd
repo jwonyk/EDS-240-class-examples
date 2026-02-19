@@ -28,13 +28,13 @@ This template follows the [visualizing evolution slides](https://eds-240-data-vi
 #.........................load libraries.........................
 library(tidycensus)
 library(tidyverse)
+library(here)
 library(gghighlight)
 library(scales)
 
 #..........................import data...........................
-lyme <- read_csv(
-  here::here("week3", "data",
-             "2023_CaseIncid-Lyme-Disease-Cases-by-State-or-Locality.csv"))
+lyme <- read_csv(here("week3", "data",
+                  "2023_CaseIncid-Lyme-Disease-Cases-by-State-or-Locality.csv"))
 
 ##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ##                          wrangle lyme disease data                       ----
@@ -77,7 +77,8 @@ us_state_pop <- get_estimates(geography = "state",
   filter(state != "Puerto Rico")
 
 #........................write data to csv.......................
-# OPTIONAL, but recommended in case you want to work offline, the API is down, etc. (you can then read in your saved data file rather than run the above code)
+# OPTIONAL, but recommended in case you want to work offline, the API is down
+# (you can then read in your saved data file rather than run the above code)
 # write_csv(us_state_pop, file = here::here("week3", "data", "us_state_pop.csv"))  
 
 ##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
